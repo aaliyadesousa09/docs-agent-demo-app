@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #f5f6f8; }
+.shell { display: flex; min-height: 100vh; }
+.sidebar { width: 200px; background: #1f2937; color: #fff; padding: 20px 12px; }
+.brand { font-weight: 700; font-size: 18px; margin: 0 8px 24px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.sidebar a { color: #d1d5db; text-decoration: none; padding: 8px; border-radius: 6px; }
+.sidebar a.active { background: #374151; color: #fff; }
+.content { flex: 1; padding: 24px 32px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 22px; }
+button { padding: 8px 14px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+button.primary { background: #ea580c; border-color: #ea580c; color: #fff; }
+button:disabled { opacity: .6; cursor: default; }
+.toolbar { margin: 8px 0 16px; }
+.toolbar label { display: inline-flex; gap: 8px; align-items: center; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+th { font-size: 13px; color: #6b7280; }
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #e5e7eb; }
+.badge.high { background: #fee2e2; color: #b91c1c; }
+.badge.medium { background: #fef3c7; color: #92400e; }
+.card { background: #fff; border-radius: 8px; padding: 20px; max-width: 640px; }
+.form label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 14px; }
+.form input, .form textarea, .form select { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; }
+.details { display: grid; grid-template-columns: 120px 1fr; gap: 8px; }
+.details dt { color: #6b7280; }
+.error { color: #b91c1c; font-size: 13px; margin: 0 0 8px; }
+.muted { color: #6b7280; }
+.back { color: #6b7280; text-decoration: none; font-size: 14px; }

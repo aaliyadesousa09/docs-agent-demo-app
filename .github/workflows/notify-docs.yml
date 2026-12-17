@@ -1,0 +1,28 @@
+# Tells the docs agent (aaliyadesousa09/product-docs) that new code landed on main, so it updates the
+# Task Desk docs within minutes.
+# Needs a repository secret DOCS_DISPATCH_TOKEN: a GitHub fine-grained token with access to
+# aaliyadesousa09/product-docs and "Contents: Read and write". Without it, this step is skipped.
+name: Notify docs agent
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell the docs agent
+        env:
+          TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::DOCS_DISPATCH_TOKEN is not set, so the docs agent wasn't told. Add it to update docs on every push."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/aaliyadesousa09/product-docs/dispatches \
+            -d "{\"event_type\":\"frontend-merged\",\"client_payload\":{\"product\":\"task-desk\",\"sha\":\"$GITHUB_SHA\"}}"
+          echo "Docs agent notified for $GITHUB_SHA"
