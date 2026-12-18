@@ -7,7 +7,7 @@ import { PRIORITY_LABEL, STATUS_LABEL } from './labels';
 const NEXT: Record<TaskStatus, { to: TaskStatus; label: string } | null> = {
   open: { to: 'in_progress', label: 'Start task' },
   in_progress: { to: 'done', label: 'Mark as done' },
-  done: null,
+  done: { to: 'open', label: 'Reopen task' },
 };
 
 export default function TaskDetailPage() {
