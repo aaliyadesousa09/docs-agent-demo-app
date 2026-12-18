@@ -12,7 +12,7 @@ export default function TeamPage() {
     <section>
       <header className="page-head"><h1>Team</h1></header>
       {error && <p className="error">{error}</p>}
-      {!members && !error && <p className="muted">Loading team…</p>}
+      {!members && !error && <p className="muted">Loading your team…</p>}
       {members && (
         <table>
           <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Open tasks</th></tr></thead>
