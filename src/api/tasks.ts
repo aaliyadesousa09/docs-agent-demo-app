@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import type { Member, NewTask, Task, TaskStatus } from './types';
+import type { Member, NewTask, Task, TaskReport, TaskStatus } from './types';
 
 export const tasksApi = {
   list: async (status?: TaskStatus) => (await apiClient.get<Task[]>('/tasks', { params: { status } })).data,
@@ -10,4 +10,8 @@ export const tasksApi = {
 
 export const membersApi = {
   list: async () => (await apiClient.get<Member[]>('/members')).data,
+};
+
+export const reportsApi = {
+  summary: async () => (await apiClient.get<TaskReport>('/reports/summary')).data,
 };

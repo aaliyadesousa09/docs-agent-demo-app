@@ -27,3 +27,9 @@ export interface NewTask {
   assignee_id: number;
   due_date: string;
 }
+
+export interface TaskReport {
+  by_status: { status: TaskStatus; count: number }[];
+  by_priority: { priority: TaskPriority; count: number }[];
+  overdue_count: number;
+}

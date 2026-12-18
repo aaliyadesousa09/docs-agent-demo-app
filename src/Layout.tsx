@@ -8,6 +8,7 @@ export default function Layout() {
         <nav>
           <NavLink to="/tasks">Tasks</NavLink>
           <NavLink to="/team">Team</NavLink>
+          <NavLink to="/reports">Reports</NavLink>
         </nav>
       </aside>
       <main className="content">
