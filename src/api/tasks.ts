@@ -9,7 +9,7 @@ export const tasksApi = {
 };
 
 export const membersApi = {
-  list: async () => (await apiClient.get<Member[]>('/members')).data,
+  list: async () => (await apiClient.get<Member[]>('/members', { params: { active: true } })).data,
 };
 
 export const reportsApi = {

@@ -19,6 +19,7 @@ export default function TasksPage() {
     <section>
       <header className="page-head">
         <h1>Tasks</h1>
+        <button onClick={() => window.print()}>Export</button>
         <button className="primary" onClick={() => navigate('/tasks/new')}>New task</button>
       </header>
 
